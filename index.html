@@ -1,112 +1,138 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fingerlab — EEG study explorer</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fingerlab · EEG study explorer</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#203334;font:15px/1.48 system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:24px}header,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #c9cfc6;padding-bottom:12px}header b{font-size:22px;letter-spacing:-1.1px}header b:before{content:'∿';display:inline-grid;place-items:center;background:#284941;color:#cdf49f;width:32px;height:32px;border-radius:9px;margin-right:8px}small,.meta{font:11px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}h1,h2,h3{letter-spacing:-.045em;line-height:1.14}h1{font-size:clamp(36px,5vw,63px);margin:22px 0 8px}h2{font-size:26px;margin:6px 0 12px}h3{font-size:19px;margin:7px 0}p{margin:7px 0 12px}.muted{color:#50625d}.intro{max-width:870px}nav{justify-content:flex-start;margin:17px 0}a{color:#226359}nav a{font-size:13px;text-decoration:none;border-bottom:1px solid #8aa79b}section{scroll-margin:12px}.grid,.three{display:grid;gap:14px}.grid{grid-template-columns:285px minmax(0,1fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid #cbd2c7;background:#fffefa;border-radius:15px;padding:17px;margin-bottom:14px;min-width:0}.dark{background:#142e30;color:#eaf2df}.dark .muted{color:#b6cbc3}.scope{width:100%;height:275px;display:block}.head{height:166px;width:100%}.hand{height:114px;width:100%}.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{flex:1}button,select{cursor:pointer;border:1px solid #aebeb4;padding:6px 9px;border-radius:7px;background:#fffefa;color:#243d36;font:inherit}button[aria-pressed=true],.action{background:#285c4b;color:white}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #e9a537}label{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}input{accent-color:#57a889}input[type=range]{flex:1;min-width:95px}.digits path{stroke:#789587;stroke-width:2;fill:#e4eae0;cursor:pointer}.digits .sel{fill:#77b393}.electrode{cursor:pointer}.electrode circle{fill:#f2f5ec;stroke:#9bad9f}.electrode.on circle{fill:#246c56}.electrode text{text-anchor:middle;dominant-baseline:middle;font:8px monospace;pointer-events:none}.electrode.on text{fill:white}.tag{font:12px ui-monospace,monospace;color:#aad2bd}.note{font-size:13px}.metric{font-size:30px;font-weight:700;letter-spacing:-1.5px}.slot{background:#e9eee4;height:9px;position:relative;margin:5px 0 8px}.fill{height:100%;background:#599c7f}.slot:after{content:'';position:absolute;top:-2px;bottom:-2px;left:33.33%;border-left:2px dotted #33453f}th,td{text-align:right;padding:7px;border-bottom:1px solid #dce2d7;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-size:12px}table{width:100%;border-collapse:collapse;font-size:14px}.scroll{overflow-x:auto}.active{background:#e6efe1}summary{cursor:pointer;font-weight:650}.stack{display:grid;gap:6px}.stack label{justify-content:space-between}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.barrow{margin-top:10px}.rule{border:0;border-top:1px solid #ccd5c9}.smallbtn{font-size:13px}#phase{color:#cced9c}#clock{font:24px monospace}caption{text-align:left;color:#52645e;font-size:13px;margin:5px 0}.legend{font:12px ui-monospace,monospace}.reference{border-left:3px solid #92b99d;padding-left:12px}footer{font-size:13px;margin:18px 0}
-@media(max-width:840px){.grid{grid-template-columns:225px minmax(0,1fr)}.three{grid-template-columns:1fr}.scope{height:255px}}
-@media(max-width:650px){main{padding:13px}.grid,.stats{grid-template-columns:1fr}.card{padding:13px}.hand{height:94px}.head{height:145px}.scope{height:245px}h2{font-size:22px}}
-</style>
-<main><header><b>Fingerlab</b><small>Neuroengineering / Study explorer</small></header><h1>Inside a finger flexion</h1><p class="intro">Explore a single right-hand movement in three conditions. The monitor is an educational simulation. The evidence panels reproduce published group statistics from 25 healthy volunteers. Individual EEG recordings were unavailable for this viewer.</p>
-<nav><a href="#trial">Trial monitor</a><a href="#phys">Sensorimotor response</a><a href="#classification">Finger classification</a><a href="#training">Training strategies</a><a href="#intent">Intention detection</a></nav>
-<div class="grid" id="trial"><aside><section class="card"><small>Trial setup</small><h2>Movement</h2><div class="seg" id="modes"></div><p id="modeDesc" class="note"></p><hr class="rule"><svg class="hand" viewBox="0 0 190 152" aria-label="Right palm; select thumb, index or grouped outer fingers"><path fill="#e4eae0" stroke="#789587" d="M58 65 Q93 55 144 66 L143 112 Q141 125 131 133 L130 150 H82 L79 131 Q61 116 54 97Z"/><g class="digits"><path data-f="0" d="M75 104 Q63 111 53 101 L30 75 Q25 67 31 62 Q38 57 45 64 L66 81Z"/><path data-f="1" d="M61 77 L57 31 Q56 20 65 19 Q74 18 76 30 L80 74Z"/><path data-f="2" d="M81 71 L79 15 Q79 5 88 5 Q97 5 98 15 L100 70Z M102 70 L101 24 Q101 14 110 14 Q118 14 119 25 L120 72Z M123 74 L126 46 Q127 37 135 37 Q143 39 142 48 L141 80Z"/></g></svg><div class="seg smallbtn" id="fingers"></div><p class="note" id="fingerDesc"></p><label>Synthetic trial <select id="seed"></select></label></section>
-<section class="card"><small>Electrode placement</small><h3>Scalp map</h3><svg id="head" class="head" viewBox="0 0 220 208"><text x="110" y="11" text-anchor="middle" font-size="10">NOSE / FRONT</text><path fill="#ecf0e5" stroke="#9aaf9e" d="M100 31 L110 18 L120 31 Q175 38 182 94 Q194 92 187 119 L182 123 Q174 187 110 192 Q49 188 38 123 Q25 120 33 93 L38 92 Q46 38 100 31Z"/><path stroke="#c1cdc0" fill="none" stroke-dasharray="3 3" d="M110 32V191 M38 110H182"/><text x="15" y="110" font-size="10">L</text><text x="199" y="110" font-size="10">R</text></svg><p class="note" id="siteDesc"></p><p class="muted note">Top view. Select a site for the top trace and comparison. This schematic shows a subset of 62 channels. FCz was the reference and AFz the ground.</p></section></aside>
-<div><section class="card dark"><div class="line"><div><small>Simulated voltage · µV</small><h2 id="scopeTitle"></h2></div><div><output id="clock"></output><br><span id="phase"></span></div></div><canvas class="scope" id="wave" aria-label="Multichannel simulated EEG. Flexion is shaded from 4.5 to 7 seconds."></canvas><div class="line"><button id="play">▶ Play</button><button id="reset" aria-label="Restart trial">↺</button><input id="seek" type="range" min="0" max="9" step=".01" aria-label="Trial time"><select id="speed" aria-label="Playback speed"><option>0.5</option><option selected>1</option><option>2</option></select><span>×</span></div><p class="tag" id="event"></p></section>
-<section class="card"><small>Simulation / matched comparison</small><h2>What changes in this trial?</h2><div class="line"><label>Compare <select id="axis"><option>Conditions</option><option>Finger targets</option></select></label><span class="legend" id="compTitle"></span></div><canvas id="zoom" style="width:100%;height:141px;display:block" aria-label="Three matched voltage traces from the selected site, in separate rows with the same scale"></canvas><div id="rms" class="legend"></div><p class="note" id="compareHelp"></p><p class="muted note">Signals share the same background at a fixed seed. During flexion, imagery adds a weak rhythm change; glove movement adds a shared onset response and a larger rhythm change. Target-specific effects overlap. These illustrative waveforms cannot be reconstructed from group means.</p></section></div></div>
-<section id="phys" class="card"><small>Figure 2 · Table 1 / measured</small><h2>How much did 8–30 Hz power change?</h2><p>Each entry compares the same participants across two conditions, averaged over 4–6 s. A positive difference means the second condition had lower power relative to fixation (stronger desynchronization). Figure 2 also shows slow 0.3–3 Hz waveforms around movement onset and offset. The decoders used 4–40 Hz EEG.</p><label>Central electrode <select id="central"><option>C3</option><option>C4</option></select></label><div id="erd" class="scroll"></div></section>
-<section id="classification" class="card"><small>Figure 3 · Table 2 / measured</small><h2>Which finger did EEGNet predict?</h2><p>Rows are actual targets; columns are model predictions. Select a target to highlight its row. A diagonal entry is that finger’s recall. The mean of the three recalls is balanced accuracy. Figure 3 uses the 4.1–6.1 s window.</p><div class="three" id="matrices"></div><hr class="rule"><h3>Effect of decoding-window length</h3><p class="note">Mean ± between-participant SD in percent. Every window starts at 4.1 s. These values summarize all three targets. Chance is 33.3%.</p><div id="windows" class="scroll"></div></section>
-<section id="training" class="card"><small>Figure 4 / measured · EEGNet</small><h2>Three ways to train a finger decoder</h2><p>Each strategy predicts thumb, index or MRL from a two-second window (4.1–6.1 s). Bars use a 0–100% scale. The dotted marker is three-class chance.</p><div id="strategies" class="three"></div><p class="note reference">Across strategies, pure MI ranged from 33.0% to 34.6%, with no significant pairwise difference. The article text specifies 34.6% for personalized training; the other two MI means are shown as bars in the original figure without numerical labels. The original plot shows all three MI bars, participant dots and SDs. <a href="https://link.springer.com/content/pdf/10.1186/s12984-026-02210-4_reference.pdf#page=12" target="_blank" rel="noopener">Open Figure 4 (PDF, page 12)</a>.</p><p class="note">Fine-tuning improved accuracy over personalized training by 2.46 percentage points for PM (95% CI 0.61–4.24, adjusted p = 0.02732) and 3.55 for AMI (1.24–5.99, p = 0.01187). Both personalized approaches outperformed LOSO for PM and AMI.</p></section>
-<section id="intent" class="card"><small>Figure 5 / measured</small><h2>Was imagery instructed?</h2><p>Here all fingers are pooled. The classifier distinguishes two states in a one-second window (4.4–5.4 s). Binary chance is 50%.</p><div class="scroll"><table><thead><tr><th>Training → test</th><th>EEGConformer</th><th>FBCNet</th></tr></thead><tbody><tr><td>Stationary → stationary · MI vs. fixation</td><td>79.6%</td><td>78.2%</td></tr><tr><td>Moving → moving · AMI vs. PM</td><td>64.1%</td><td>64.4%</td></tr><tr><td>Stationary → moving · direct transfer</td><td>59.0%</td><td>57.9%</td></tr></tbody></table></div><p class="note">Figure 4 varies the people used for training. Figure 5 varies the glove’s operating mode. All these results are offline; none measures how reliably a person could stop a moving glove.</p></section>
-<details class="card"><summary>Study protocol, decoders and original figures</summary><p>Figure 1 shows a five-cable glove, 62-channel scalp EEG, and one cued flexion per trial. Fixation at 0.5–1.5 s provided the baseline. The one-second target cue preceded two seconds of preparation. Task onset was 4.5 s and task end was 7.0 s. Data were acquired at 1,000 Hz and downsampled to 250 Hz. Of 8,316 original trials, 5.48% were excluded.</p><p>Figure 3 compares FBCSP+LDA, FgMDM, Cov+EN, ShallowConvNet, EEGNet, FBCNet, IFNet, EEGConformer and CTNet. Estimates were calculated per participant with stratified five-fold cross-validation in the personalized analysis. The published figures include individual dots, SD bars and time-resolved curves. Those plots are available below; individual values have not been inferred from dots.</p><div id="sources" class="seg"></div></details>
-<footer>Qiang Sun, Eva Calvo Merino, Bob Van Dyck and Marc M. Van Hulle (2026). <a href="https://doi.org/10.1186/s12984-026-02210-4" target="_blank" rel="noopener">From intent to action · Journal of NeuroEngineering and Rehabilitation</a></footer></main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id), M=['MI','PM','AMI'], F=['Thumb','Index','MRL'];
-const instructions=['Imagine one bend while the glove stays still.','Let the glove bend the target while you relax.','Imagine one bend as the glove moves the same target.'];
-const sites=[['Fp1',89,47,'left forehead'],['Fp2',131,47,'right forehead'],['F3',75,75,'left frontal'],['Fz',110,73,'midline frontal'],['F4',145,75,'right frontal'],['C3',72,110,'left central, opposite the right hand'],['Cz',110,110,'midline central'],['C4',148,110,'right central, same side as the hand'],['P3',78,145,'left parietal'],['Pz',110,149,'midline parietal'],['P4',142,145,'right parietal'],['O1',91,174,'left occipital'],['O2',129,174,'right occipital']];
-const differences=[
- [[[.631,.311,.959,.0068],[.718,.420,1.038,.0022],[.087,-.117,.287,.3594]],[[.423,.175,.677,.0220],[.546,.322,.784,.0022],[.123,-.056,.305,.2587]]],
- [[[.495,.225,.762,.0076],[.663,.433,.879,.0016],[.168,-.045,.397,.3594]],[[.432,.130,.736,.0359],[.643,.374,.918,.0033],[.212,.002,.430,.1779]]],
- [[[.276,.016,.531,.1006],[.345,.049,.618,.0220],[.069,-.167,.334,.8191]],[[.146,-.123,.416,.3594],[.411,.184,.633,.0068],[.265,.017,.542,.1103]]]];
-const matrices=[[[32,34.3,33.7],[32.2,35.5,32.2],[28.6,34.2,37.2]],[[38.8,32.6,28.6],[22.5,53.6,23.9],[22.9,28.8,48.3]],[[42,28,30],[23.9,49,27.1],[24.9,24.2,50.9]]];
-const windows=[['1.0 s','31.0 ± 5.4','47.8 ± 12.0','46.8 ± 12.1'],['1.5 s','35.0 ± 4.8','46.9 ± 11.5','46.6 ± 12.5'],['2.0 s','34.6 ± 4.0','46.9 ± 12.5','47.3 ± 12.8'],['2.5 s','33.4 ± 6.2','45.4 ± 12.7','48.1 ± 13.1']];
-const strategies=[
- ['Leave-one-subject-out','Train on the other 24 people. Test on the held-out person without individual calibration.',[null,40.3,39.6]],
- ['Subject-dependent','Train and test on separate folds from the same person. This is the strategy behind the main EEGNet scores.',[34.6,46.9,47.3]],
- ['Subject fine-tuning','Pretrain on other people, then adapt with the target person’s training data before testing on held-out data.',[null,49.4,50.8]]];
-function table(headers,rows,highlight=-1){return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===highlight?'active':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
-let m=1,f=1,site=5,seed=1,t=5.6,playing=false,raf=0,prev=0;
-function controls(id,items,fn){items.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>fn(i);$(id).append(b)})}
-controls('modes',M,i=>{m=i;update()});controls('fingers',F,i=>{f=i;update()});
-document.querySelectorAll('[data-f]').forEach(n=>n.onclick=()=>{f=+n.dataset.f;update()});
-for(let i=1;i<=25;i++)$('seed').add(new Option('Seed '+i,i));
-sites.forEach(([name,x,y,desc],i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','electrode');g.setAttribute('role','button');g.setAttribute('aria-label',name+', '+desc);g.setAttribute('tabindex','0');g.innerHTML='<circle cx="'+x+'" cy="'+y+'" r="10"/><text x="'+x+'" y="'+y+'">'+name+'</text>';g.onclick=()=>{site=i;if(i===5||i===7)$('central').selectedIndex=Number(i===7);update()};g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}};$('head').append(g)});
-$('windows').innerHTML=table(['Window','MI (%)','PM (%)','AMI (%)'],windows);
-$('strategies').innerHTML=strategies.map(([name,desc,vals])=>'<article><h3>'+name+'</h3><p class="note">'+desc+'</p>'+vals.map((v,i)=>'<div class="barrow"><b>'+M[i]+'</b> · '+(v===null?'group range 33.0–34.6%':v.toFixed(1)+'%')+(v===null?'':'<div class="slot"><div class="fill" style="width:'+v+'%"></div></div>')+'</div>').join('')+'</article>').join('');
-$('sources').innerHTML=[4,9,11,12,13].map((p,i)=>'<a target="_blank" rel="noopener" href="https://link.springer.com/content/pdf/10.1186/s12984-026-02210-4_reference.pdf#page='+p+'">Figure '+(i+1)+'</a>').join(' · ');
-const TAU=2*Math.PI;
-function noise(k,j){let n=Math.imul(k+2011*seed,374761393)^Math.imul(j+11,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/2147483648-1}
-function pulse(x){return x<0?0:Math.exp(-4*x)*Math.sin(14*x)}
-function sample(k,j,mode,target){
- const u=k/250,angle=seed*.73+j*.49,[,x,y]=sites[j];
- const spatial=.19+.81*Math.exp(-((x-74)**2+(y-110)**2)/1700);
- const env=Math.max(0,Math.min(1,(u-4.5)*6,(7-u)*5));
- const rhythm=6*Math.sin(TAU*(10+.1*Math.sin(j))*u+angle)+3*Math.sin(TAU*20.7*u-angle);
- const background=2.3*Math.sin(TAU*3.67*u+angle)+2.3*noise(k,j)+1.4*noise(Math.floor(k/4),j);
- // Common carrier and noise allow matched comparisons. Only event-locked terms vary.
- const imagery=mode!==1, glove=mode!==0, offset=[-.48,0,.52][target];
- const sensory=glove?spatial*(11+target*1.2)*(pulse(u-4.5)-pulse(u-7)):0;
- const targetTerm=env*spatial*(glove?2.9:1.3)*Math.sin(TAU*12.4*u+angle+offset*2);
- const imageryTerm=imagery?env*spatial*1.75*Math.sin(TAU*15.1*u+angle+.5+offset):0;
- return rhythm*(1-env*spatial*((glove?.38:0)+(imagery?.11:0)))+background+sensory+targetTerm+imageryTerm;
-}
-function paint(id,rows,start,end,until,compact){
- const cv=$(id),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
- if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
- const l=compact?51:36,r=w-15,a=19,b=h-22,gap=(b-a)/rows.length,X=v=>l+(r-l)*(v-start)/(end-start);
- const ink=compact?'#42594d':'#b5cdc4',grid=compact?'#d3dfd3':'#365052';
- const line=(x,y,xx,yy,col)=>{c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke()};
- if(!compact){c.fillStyle='#214341';c.fillRect(X(4.5),a,X(7)-X(4.5),b-a)}
- c.font='11px monospace';c.fillStyle=ink;
- if(!compact)c.fillText('FLEXION',X(4.5)+3,13);
- const step=compact?.25:1;
- for(let n=Math.ceil(start/step)*step;n<=end+.00001;n+=step){line(X(n),a,X(n),b,grid);c.fillStyle=ink;c.fillText(compact?n.toFixed(2):n+'s',X(n)-7,h-5)}
- rows.forEach(([j,mode,target,label],i)=>{const y=a+(i+.5)*gap;line(l,y,r,y,grid);c.fillStyle=ink;c.fillText(label,2,y+3);c.beginPath();const first=Math.ceil(start*250),last=Math.floor(Math.min(end,until)*250);
- for(let k=first;k<=last;k++){const px=X(k/250),py=y-gap*sample(k,j,mode,target)/48;if(k===first)c.moveTo(px,py);else c.lineTo(px,py)}
- c.strokeStyle=compact?['#277859','#9c5f25','#5468a1'][i]:['#b1e8b7','#8dd2c3','#e5c992','#bdc2ea'][i];c.lineWidth=compact?1.7:1.2;c.stroke();c.lineWidth=1});
- if(!compact)line(X(t),a,X(t),b,'#ecf6ad');
-}
-function draw(){
- const rows=[...new Set([site,5,7,6,3,8])].slice(0,4);
- paint('wave',rows.map(j=>[j,m,f,sites[j][0]]),0,9,t,false);
- const cond=$('axis').selectedIndex===0, start=Math.min(8.5,Math.max(0,t-.5));
- const comparisons=(cond?M:F).map((label,i)=>[site,cond?i:m,cond?f:i,label]);
- paint('zoom',comparisons,start,start+.5,9,true);
- const rms=comparisons.map(([j,mode,target,label])=>{
-  let sum=0,n=0;
-  for(let k=Math.ceil(start*250);k<=Math.floor((start+.5)*250);k++){sum+=sample(k,j,mode,target)**2;n++}
-  return label+' '+Math.sqrt(sum/n).toFixed(2);
- });
- $('rms').textContent='Simulated RMS amplitude (µV) · '+rms.join(' / ');
- $('clock').textContent=t.toFixed(2)+' s';$('seek').value=t;
- const phase=t<1.5?'Fixation':t<2.5?'Target cue':t<4.5?'Preparation':t<7?'Flexion':'Recovery';
- $('phase').textContent=phase;$('event').textContent=phase==='Flexion'?instructions[m]:phase==='Recovery'?(m?'Glove returns to its initial position.':'Imagery ends. Relax.'):(phase==='Target cue'?F[f]+' cue appears.':phase==='Fixation'?'Look at the cross.':'Prepare for one bend.');
- $('compTitle').textContent=sites[site][0]+' · '+(cond?F[f]:M[m])+' · '+start.toFixed(2)+'–'+(start+.5).toFixed(2)+' s';
-}
-function update(){
- ['modes','fingers'].forEach((id,k)=>Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===[m,f][k])));
- document.querySelectorAll('.digits path').forEach(n=>n.classList.toggle('sel',+n.dataset.f===f));
- document.querySelectorAll('.electrode').forEach((n,i)=>{n.classList.toggle('on',site===i);n.setAttribute('aria-pressed',site===i)});
- $('modeDesc').textContent=instructions[m];$('fingerDesc').textContent=f===2?'Middle, ring and little fingers bend together.':F[f]+' flexion only.';
- $('scopeTitle').textContent=M[m]+' / '+F[f];$('siteDesc').textContent=sites[site][0]+' · '+sites[site][3]+'.';
- const side=$('central').selectedIndex;
- $('erd').innerHTML='<h3>'+F[f]+' · '+(side?'C4':'C3')+'</h3>'+table(['Contrast','Δ power (dB)','95% CI (dB)','Adjusted p'],differences[f][side].map(([mean,lo,hi,p],i)=>[['MI − PM','MI − AMI','PM − AMI'][i],mean.toFixed(3),lo.toFixed(3)+' to '+hi.toFixed(3),p.toFixed(4)]));
- $('matrices').innerHTML=matrices.map((matrix,i)=>'<div><h3>'+M[i]+'</h3>'+table(['Actual ↓',...F],matrix.map((row,j)=>[F[j],...row.map(v=>v.toFixed(1)+'%')]),f)+'<p class="note">'+F[f]+' recall · <b>'+matrix[f][f].toFixed(1)+'%</b></p></div>').join('');
- $('compareHelp').textContent=$('axis').selectedIndex===0?'Same electrode, target, time and seed in all three rows. PM and AMI share the glove response. AMI adds the modeled imagery contribution.':'Same electrode, condition, time and seed in all three rows. Target alters the phase of a small task rhythm. In PM and AMI it also alters the movement transient. Before flexion the examples coincide.';
- draw();
-}
-function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play'}
-function tick(now){if(!playing)return;t=Math.min(9,t+(now-prev)/1000*Number($('speed').value));prev=now;draw();if(t>=9)stop();else raf=requestAnimationFrame(tick)}
-$('play').onclick=()=>{if(playing)return stop();if(t>=9)t=0;playing=true;prev=performance.now();$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)};
-$('reset').onclick=()=>{stop();t=0;draw()};$('seek').oninput=e=>{t=+e.target.value;prev=performance.now();draw()};
-$('axis').onchange=update;$('central').onchange=e=>{site=e.target.selectedIndex?7:5;update()};$('seed').onchange=e=>{seed=+e.target.value;update()};
-new ResizeObserver(draw).observe($('wave'));update();
-</script></html>
+:root {color:#18392f;background:#f7f6f0;font:17px/1.55 system-ui,sans-serif}
+* {box-sizing:border-box} body {margin:0} header,main,footer {max-width:960px;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}
+header {display:flex;justify-content:space-between;border-bottom:1px solid #bac8bf;align-items:center}
+header b {font: bold 1.5rem Georgia,serif} a {color:#17614c;text-underline-offset:.2em} nav {display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;padding:.6rem 0}
+h1,h2 {font-family:Georgia,serif;font-weight:normal;line-height:1.1} h1 {font-size:clamp(2.4rem,6vw,4.1rem);max-width:17ch;margin:1.1rem 0}
+h2 {font-size:2rem;margin:.4rem 0} p {max-width:75ch} section {padding:1.8rem 0;border-top:1px solid #bac8bf}
+small {font-weight:650;color:#416a58} details {padding:.7rem 0} summary {cursor:pointer;color:#175c45;font-weight:650}
+.scroll {overflow:auto;margin:.5rem 0 1rem} table {border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;font-size:.95rem}
+caption {text-align:left;font-weight:650;padding:.6rem 0;background:#f7f6f0}
+th,td {padding:.5rem .7rem;text-align:left;border-bottom:1px solid #d6ded7} thead {background:#e3ece3}
+footer {border-top:1px solid #bac8bf;font-size:.9rem;padding-bottom:2rem} :focus-visible {outline:3px solid #a65b17}
+#monitor .controls {display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+#monitor button,#monitor select {font:inherit;color:inherit;background:white;border:1px solid #819889;border-radius:.35rem;padding:.35rem .8rem}
+#monitor button {cursor:pointer;background:#205c47;color:white}
+#monitor figure {margin:1rem 0}.plot {position:relative;max-width:660px;background:white}
+.plot img {display:block;width:100%;height:auto}
+#cursor {position:absolute;top:5.55%;height:72.3%;border-left:2px dashed #27382d;pointer-events:none}
+#trial-time {width:min(100%,660px);display:block;accent-color:#205c47}
+#phase-note {min-height:3.1em}
+</style></head><body><header><b>Fingerlab</b><a href="sources/study.pdf">Read the paper (PDF)</a></header><main>
+<h1>Can EEG distinguish which finger moves?</h1>
+<p>Across 25 healthy volunteers, EEGNet identified the target finger more accurately when the exoskeleton moved the hand. Detecting whether the participant was imagining that movement became harder during actuation.</p>
+<a href="sources/study.pdf#page=1">Abstract · PDF p. 1</a>
+<nav aria-label="Study sections"><a href="#monitor">EEG monitor</a><a href="#protocol">Trial protocol</a><a href="#finger">Finger decoding</a><a href="#power">EEG power</a><a href="#training">Training</a><a href="#intent">Intention detection</a></nav>
+<section id="monitor">
+<h2>EEG trial monitor</h2>
+<p>Follow the average signal at electrode C3 as participants prepare, flex and rest. Choose a finger and move through the trial to compare imagery alone (MI, red), passive movement (PM, green) and assisted imagery (AMI, blue).</p>
+<div class="controls"><label>Finger target <select id="target"><option value="thumb">Thumb</option><option value="index">Index</option><option value="mrl">Middle, ring and little</option></select></label></div>
+<figure><div class="plot"><img id="signal" src="monitor/thumb.png" width="969" height="648" alt="Thumb group-average C3 waveforms in Figure 2a."><span id="cursor" hidden></span></div>
+<figcaption>Amplitude in microvolts (µV), filtered to 0.3–3 Hz and averaged across trials and participants. The paper’s dashed vertical lines mark the start and end of flexion.</figcaption></figure>
+<div class="controls"><button type="button" id="run">Play</button><label for="trial-time">Trial time</label><span id="clock"></span></div>
+<input id="trial-time" type="range" min="0" max="9" step=".01" value="4.5">
+<p id="phase-note"></p>
+<p>Look at the green and blue curves near the onset and end of movement. The authors describe larger voltage swings during glove movement and a weaker average response for imagery alone. Overlapping lines can obscure one another.</p>
+<a href="sources/study.pdf#page=9">Sun et al., Figure 2 · PDF p. 9</a> · <a href="sources/study.pdf#page=10">Waveform interpretation · p. 10</a> · <a href="sources/study.pdf#page=4">Trial timing, Figure 1e · p. 4</a> · <a href="sources/study.pdf#page=6">Nine-second epochs and averaging · p. 6</a>
+</section>
+<section id="protocol"><h2>What participants did</h2>
+<p>Wearing a right-hand exoskeleton, each participant performed a single flexion targeting the thumb, index finger, or middle, ring and little fingers together (MRL).</p>
+<div class="scroll"><table><caption>Instructions for each condition</caption><thead><tr><th scope="col">Condition</th><th scope="col">Imagery instruction</th><th scope="col">Glove action</th></tr></thead><tbody>
+<tr><th scope="row">MI · motor imagery</th><td>Imagine flexing the target</td><td>Remains still</td></tr>
+<tr><th scope="row">PM · passive movement</th><td>Refrain from imagery</td><td>Flexes the target</td></tr>
+<tr><th scope="row">AMI · assisted motor imagery</th><td>Imagine the imposed flexion</td><td>Flexes the target</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=4">Figure 1a–e · PDF p. 4</a> · <a href="sources/study.pdf#page=5">Experimental paradigm · PDF p. 5</a>
+<details><summary>Trial timing and EEG recording</summary><p>A 1 s cue and 2 s preparation preceded the task. Flexion ran from 4.5 to 7.0 s, followed by 2–3 s of rest. During PM and AMI the glove returned to its starting position during rest.</p><a href="sources/study.pdf#page=5">Experimental paradigm · PDF p. 5</a> · <a href="sources/study.pdf#page=6">BCI decoding task · PDF p. 6</a> · <a href="sources/study.pdf#page=11">Table 2, task onset · PDF p. 11</a>
+<p>The researchers recorded 62 active EEG channels at 1,000 Hz, with FCz as reference and AFz as ground. They downsampled to 250 Hz and excluded 5.48% of 8,316 original trials.</p><a href="sources/study.pdf#page=4">Experiment setup · PDF p. 4</a> · <a href="sources/study.pdf#page=5">Preprocessing · PDF p. 5</a> · <a href="sources/study.pdf#page=6">Trial exclusions · PDF p. 6</a></details></section>
+<section id="finger"><h2>Which finger did EEGNet predict?</h2>
+<p>Each row groups trials by the true target. Read across to see how often EEGNet predicted each finger group in the 4.1–6.1 s window. A diagonal cell gives the percentage correctly classified for that target.</p>
+<details><summary>MI predictions</summary>
+<div class="scroll"><table><caption>Predicted share of trials (%)</caption><thead><tr><th scope="col">True target</th><th scope="col">Thumb</th><th scope="col">Index</th><th scope="col">MRL</th></tr></thead><tbody>
+<tr><th scope="row">Thumb</th><td>32.9</td><td>33.4</td><td>33.7</td></tr>
+<tr><th scope="row">Index</th><td>32.4</td><td>35.4</td><td>32.2</td></tr>
+<tr><th scope="row">MRL</th><td>30.5</td><td>34.1</td><td>35.4</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=11">Figure 3d, MI · PDF p. 11</a></details>
+<details open><summary>PM predictions</summary>
+<div class="scroll"><table><caption>Predicted share of trials (%)</caption><thead><tr><th scope="col">True target</th><th scope="col">Thumb</th><th scope="col">Index</th><th scope="col">MRL</th></tr></thead><tbody>
+<tr><th scope="row">Thumb</th><td>44.2</td><td>28.4</td><td>27.4</td></tr>
+<tr><th scope="row">Index</th><td>26.9</td><td>47.2</td><td>25.8</td></tr>
+<tr><th scope="row">MRL</th><td>25.3</td><td>25.3</td><td>49.3</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=11">Figure 3d, PM · PDF p. 11</a></details>
+<details><summary>AMI predictions</summary>
+<div class="scroll"><table><caption>Predicted share of trials (%)</caption><thead><tr><th scope="col">True target</th><th scope="col">Thumb</th><th scope="col">Index</th><th scope="col">MRL</th></tr></thead><tbody>
+<tr><th scope="row">Thumb</th><td>43.8</td><td>30.5</td><td>25.7</td></tr>
+<tr><th scope="row">Index</th><td>25.7</td><td>46.0</td><td>28.2</td></tr>
+<tr><th scope="row">MRL</th><td>25.9</td><td>22.2</td><td>52.0</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=11">Figure 3d, AMI · PDF p. 11</a></details>
+<p>Balanced accuracy averages recall across the three finger classes. Each window starts at 4.1 s. Values below are the mean ± standard deviation across participants.</p>
+<div class="scroll"><table><caption>EEGNet balanced accuracy (%)</caption><thead><tr><th scope="col">Window (s)</th><th scope="col">MI</th><th scope="col">PM</th><th scope="col">AMI</th></tr></thead><tbody>
+<tr><th scope="row">1.0</th><td>31.0 ± 5.4</td><td>47.8 ± 12.0</td><td>46.8 ± 12.1</td></tr>
+<tr><th scope="row">1.5</th><td>35.0 ± 4.8</td><td>46.9 ± 11.5</td><td>46.6 ± 12.5</td></tr>
+<tr><th scope="row">2.0</th><td>34.6 ± 4.0</td><td>46.9 ± 12.5</td><td>47.3 ± 12.8</td></tr>
+<tr><th scope="row">2.5</th><td>33.4 ± 6.2</td><td>45.4 ± 12.7</td><td>48.1 ± 13.1</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=11">Table 2 · PDF p. 11</a> · <a href="sources/study.pdf#page=7">BCI decoder · PDF p. 7</a></section>
+<section id="power"><h2>How did EEG power change?</h2>
+<p>The paper compares 8–30 Hz power during 4–6 s relative to the fixation baseline (0.5–1.5 s). Each contrast subtracts the second condition from the first within each participant. A positive difference means stronger desynchronization in the second condition.</p>
+<a href="sources/study.pdf#page=6">EEG correlates · PDF p. 6</a> · <a href="sources/study.pdf#page=9">Figure 2 · PDF p. 9</a>
+<details><summary>Thumb power contrasts</summary>
+<div class="scroll"><table><caption>Thumb · C3</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Mean difference (dB)</th><th scope="col">95% CI (dB)</th><th scope="col">FDR-adjusted p</th></tr></thead><tbody>
+<tr><th scope="row">MI − PM</th><td>0.631</td><td>[0.311, 0.959]</td><td>0.0068</td></tr>
+<tr><th scope="row">MI − AMI</th><td>0.718</td><td>[0.420, 1.038]</td><td>0.0022</td></tr>
+<tr><th scope="row">PM − AMI</th><td>0.087</td><td>[-0.117, 0.287]</td><td>0.3594</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><caption>Thumb · C4</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Mean difference (dB)</th><th scope="col">95% CI (dB)</th><th scope="col">FDR-adjusted p</th></tr></thead><tbody>
+<tr><th scope="row">MI − PM</th><td>0.423</td><td>[0.175, 0.677]</td><td>0.0220</td></tr>
+<tr><th scope="row">MI − AMI</th><td>0.546</td><td>[0.322, 0.784]</td><td>0.0022</td></tr>
+<tr><th scope="row">PM − AMI</th><td>0.123</td><td>[-0.056, 0.305]</td><td>0.2587</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=8">Table 1, Thumb · PDF p. 8</a></details>
+<details><summary>Index power contrasts</summary>
+<div class="scroll"><table><caption>Index · C3</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Mean difference (dB)</th><th scope="col">95% CI (dB)</th><th scope="col">FDR-adjusted p</th></tr></thead><tbody>
+<tr><th scope="row">MI − PM</th><td>0.495</td><td>[0.225, 0.762]</td><td>0.0076</td></tr>
+<tr><th scope="row">MI − AMI</th><td>0.663</td><td>[0.433, 0.879]</td><td>0.0016</td></tr>
+<tr><th scope="row">PM − AMI</th><td>0.168</td><td>[-0.045, 0.397]</td><td>0.3594</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><caption>Index · C4</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Mean difference (dB)</th><th scope="col">95% CI (dB)</th><th scope="col">FDR-adjusted p</th></tr></thead><tbody>
+<tr><th scope="row">MI − PM</th><td>0.432</td><td>[0.130, 0.736]</td><td>0.0359</td></tr>
+<tr><th scope="row">MI − AMI</th><td>0.643</td><td>[0.374, 0.918]</td><td>0.0033</td></tr>
+<tr><th scope="row">PM − AMI</th><td>0.212</td><td>[0.002, 0.430]</td><td>0.1779</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=8">Table 1, Index · PDF p. 8</a></details>
+<details><summary>MRL power contrasts</summary>
+<div class="scroll"><table><caption>MRL · C3</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Mean difference (dB)</th><th scope="col">95% CI (dB)</th><th scope="col">FDR-adjusted p</th></tr></thead><tbody>
+<tr><th scope="row">MI − PM</th><td>0.276</td><td>[0.016, 0.531]</td><td>0.1006</td></tr>
+<tr><th scope="row">MI − AMI</th><td>0.345</td><td>[0.049, 0.618]</td><td>0.0220</td></tr>
+<tr><th scope="row">PM − AMI</th><td>0.069</td><td>[-0.167, 0.334]</td><td>0.8191</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><caption>MRL · C4</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Mean difference (dB)</th><th scope="col">95% CI (dB)</th><th scope="col">FDR-adjusted p</th></tr></thead><tbody>
+<tr><th scope="row">MI − PM</th><td>0.146</td><td>[-0.123, 0.416]</td><td>0.3594</td></tr>
+<tr><th scope="row">MI − AMI</th><td>0.411</td><td>[0.184, 0.633]</td><td>0.0068</td></tr>
+<tr><th scope="row">PM − AMI</th><td>0.265</td><td>[0.017, 0.542]</td><td>0.1103</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=8">Table 1, MRL · PDF p. 8</a></details>
+</section>
+<section id="training"><h2>Does personalizing the decoder help?</h2>
+<p>EEGNet used the 4.1–6.1 s window. For both conditions with glove movement, the highest mean balanced accuracy came from training on other participants and then fine-tuning on the target participant.</p>
+<div class="scroll"><table><caption>Mean balanced accuracy (%)</caption><thead><tr><th scope="col">Training data</th><th scope="col">PM</th><th scope="col">AMI</th></tr></thead><tbody>
+<tr><th scope="row">Other participants only</th><td>40.3</td><td>39.6</td></tr>
+<tr><th scope="row">Within participant</th><td>46.9</td><td>47.3</td></tr>
+<tr><th scope="row">Other participants, then fine-tuned</th><td>49.4</td><td>50.8</td></tr>
+</tbody></table></div>
+<p>For MI, the reported means spanned 33.0–34.6%, with no significant pairwise differences. Relative to within-participant training, fine-tuning improved PM by 2.46 percentage points (95% CI 0.61–4.24, adjusted p = 0.02732) and AMI by 3.55 points (95% CI 1.24–5.99, adjusted p = 0.01187).</p><a href="sources/study.pdf#page=12">Figure 4 and accompanying results · PDF p. 12</a></section>
+<section id="intent"><h2>Could the decoder detect imagery?</h2>
+<p>The researchers pooled finger targets and tested whether EEG distinguished imagery within a 4.4–5.4 s task window. With the glove still, the comparison was MI versus a fixation baseline. With the glove moving, it was AMI versus PM. Direct transfer tested a decoder trained with the glove still on trials with the glove moving.</p>
+<div class="scroll"><table><caption>Offline mean balanced accuracy (%)</caption><thead><tr><th scope="col">Training → testing</th><th scope="col">EEGConformer</th><th scope="col">FBCNet</th></tr></thead><tbody>
+<tr><th scope="row">Still → still</th><td>79.6</td><td>78.2</td></tr>
+<tr><th scope="row">Moving → moving</th><td>64.1</td><td>64.4</td></tr>
+<tr><th scope="row">Still → moving</th><td>59.0</td><td>57.9</td></tr>
+</tbody></table></div>
+<a href="sources/study.pdf#page=6">BCI decoding task · PDF p. 6</a> · <a href="sources/study.pdf#page=12">Within-mode results · PDF p. 12</a> · <a href="sources/study.pdf#page=13">Figure 5b and direct transfer · PDF p. 13</a></section></main>
+<footer>Qiang Sun, Eva Calvo Merino, Bob Van Dyck and Marc M. Van Hulle (2026). <i>From intent to action: EEG-based multi-finger classification and intention detection across imagined and hand exoskeleton-mediated movements.</i> Journal of NeuroEngineering and Rehabilitation. <a href="https://doi.org/10.1186/s12984-026-02210-4">Article DOI</a>. The accompanying article-in-press PDF is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</footer><script src="monitor/playback.js"></script></body></html>
